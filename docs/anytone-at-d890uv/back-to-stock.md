@@ -32,8 +32,12 @@ settings.
 
 ## 4. Your codeplug on stock firmware
 
-The codeplug format is not changed by the mods, so your codeplug works on stock. Keys you set to Record Switch, Record
-or Priority Zone for the mods do the stock functions again; you may want to reassign them.
+The codeplug format is not changed by the mods, so your codeplug works on stock. Keys you set to Record Switch, Record,
+Priority Zone or Channel Ranging for the mods do the stock functions again; you may want to reassign them.
+
+A seed written with Codeplug Studio stays in the radio's settings memory, unused, after going back to stock
+(not checked on a radio); remove it first
+([Passing the radio on](airsecurity.md#5-where-the-seed-is-kept-and-who-can-read-it)).
 
 The quick filters menu's own settings stay in a spare area of the settings memory that stock firmware ignores. If you
 install a release again later, the mods should find them there (expected, not yet tried on the radio). More detail is

@@ -3,6 +3,26 @@
   "releases": [
     {
       "radioId": "anytone-at-d890uv",
+      "version": "1.3.3",
+      "channel": "final",
+      "patchName": "anytone-d890-firmware",
+      "patchFile": "d890-fw-1.3.3.patch.json",
+      "patchPath": "releases/anytone-at-d890uv/d890-fw-1.3.3.patch.json",
+      "patchSha256": "ee12a88f17ff2363de4950e1843d2fd1a5bcbae77728024188d845cfcbd97a79",
+      "stockVersion": "V1.05 (20260521)",
+      "publishedOn": "2026-11-24",
+      "summary": "Brandmeister AirSecurity: one key, then PTT, sends the authorisation call with the current code.",
+      "verifyHint": "After the radio restarts, Device Info > Mod Ver shows \"mm9pdy-1.3.3\".",
+      "resultSha256": {
+        "cdd": "5ea25a17218616412bb146e11459666e11426e74b50bf8d404c1cc649c30dabb",
+        "cdi": "9025ffb4d39d63da517892a3159d03742a0264c8f6e8c74061ac24e2cfc54b95",
+        "spi": "472a3a95c9e3c7c8c07bcfb4e7a8226b79345c756ca09e157273b3d7a4804396"
+      },
+      "notesPath": "releases/anytone-at-d890uv/d890-fw-1.3.3.md",
+      "notes": "The 1.3.3 release of the AT-D890UV firmware mods. It applies to the stock **V1.05** package (20260521) only. Everything in 1.3.2 is also in this build.\n\n**What's changed**\n\n- **Brandmeister AirSecurity:** assign **Channel Ranging** to a programmable key in the CPS (the radio's Key Func menu shows **BM AirSecurity**). Press the key on a DMR channel, then PTT: the radio sends the AirSecurity private call to `9` with the current six-digit code, then goes back to the talk group it had, and shows a short \"sent\" popup. Codeplug Studio writes the seed from Brandmeister Selfcare; to finish turning AirSecurity on, send one call and enter the six digits the radio shows after the `9` in Selfcare. The seed is stored unencrypted in the radio, and Studio backups taken while it is set contain it. \"Sent\" does not mean Brandmeister accepted the call: make a normal call to check. Let GPS set the clock. Parts of it haven't been checked on a radio yet: the return for some talk-group choices, the clock as UTC, an official-CPS write and restoring a backup.\n\n**Checking it worked:** after the radio restarts, Device Info > Mod Ver shows `mm9pdy-1.3.3`.\n\n**Going back to stock:** flash stock V1.05 from this page, or use the official CPS.\n"
+    },
+    {
+      "radioId": "anytone-at-d890uv",
       "version": "1.3.2",
       "channel": "final",
       "patchName": "anytone-d890-firmware",

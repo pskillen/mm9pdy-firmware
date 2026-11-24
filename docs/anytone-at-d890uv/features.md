@@ -16,7 +16,7 @@ in the single display (below).
 
 ## 1. Setting up keys in the CPS
 
-The mods reuse three of the radio's stock key functions. The **CPS still shows the stock names**, so you pick them by
+The mods reuse five of the radio's stock key functions. The **CPS still shows the stock names**, so you pick them by
 their old name. The radio's own menu (Menu > Radio Set > Key Func, English menu language) shows the new names.
 
 | Mod | Pick this in the CPS key list | The radio's Key Func menu shows | Stock function it replaces |
@@ -25,6 +25,7 @@ their old name. The radio's own menu (Menu > Radio Set > Key Func, English menu 
 | TG next / FM squelch up | Record | TG Next | Record |
 | Quick filters menu | Priority Zone | Quick Filters | Priority Zone |
 | S-meter screen (optional) | Satellite Predicting | S-Meter | Satellite Predicting |
+| Brandmeister AirSecurity | Channel Ranging | BM AirSecurity | Channel Ranging |
 
 You can assign them to the short or long press of PF1, PF2, PF3, P1 or P2. A common set-up: P1 = TG next, P2 = TG
 previous, PF3 = Priority Zone (quick filters). Write the codeplug to the radio as usual.
@@ -49,7 +50,9 @@ remains talk-group-only and does nothing on analogue channels. The radio's separ
 cycles the level as stock does.
 
 These keys do not alter the receive tone or optional signalling: a channel that requires a CTCSS or DCS tone still
-requires it. AM/air-band, FM broadcast, repeater and special operating modes keep their stock squelch controls.
+requires it. FM broadcast, repeater and special operating modes keep their stock squelch controls, as does the
+air band while you are listening on the air-band side. AM set on the other side does not turn the keys off:
+an ordinary FM channel on this side still steps squelch.
 The keys do nothing in menus, during transmission or scanning, or while an unrelated notice is open.
 Not yet checked on a radio: the threshold change, dual-watch retuning, repeated presses and persistence after
 switching off.
@@ -317,7 +320,7 @@ A CPS write or a settings reset may put the mods' settings back to their default
 
 The codeplug format is not changed, so the same codeplug works on stock and on a release. In short:
 
-- The CPS shows the stock names for the three reused key functions (section 1). On stock firmware they do the stock
+- The CPS shows the stock names for the four reused key functions (section 1). On stock firmware they do the stock
   thing again.
 - The quick filters settings (section 7) are not in the codeplug. A write with the official CPS keeps them (checked on
   the radio); a settings reset returns them to their defaults.
@@ -690,7 +693,7 @@ From 1.3.1. On the channel screen the **Up** and **Down** keys change the zone, 
 
 ![The Up/Down choices: Zone, Channel and Talk group](images/updown-values.png)
 
-Choose a value and press Select: the radio saves it, shows a tick and returns to the list. The default is Zone: the keys still change the zone, but Up is the next zone, the opposite way round to stock. The setting is kept over a power-off.
+Choose a value and press Select: the radio saves it, shows a tick and returns to the list. The default is Zone: the keys still change the zone, but Up is the next zone, the opposite way round to stock. The setting is kept over a power-off. AM set on the other side does not change it: Channel and Talk group still apply on an ordinary channel on this side. They stay as the stock keys while this side is the air band, or the radio is in FM broadcast.
 
 - **Up is always the next one and Down the previous one,** whichever value you choose, the zone too. This is the opposite of the stock zone keys. The exceptions are in the list below: a scan that is running is still steered the stock way round.
 - **Talk group needs no TG key in the CPS.** Up and Down step the talk group on line 2 of a digital channel, and PTT calls it, just as TG previous and TG next do (section 2): the channel without an RX group list shows the *No RX list* popup, and on an analogue channel nothing happens.
@@ -707,3 +710,8 @@ Not yet checked on a radio: how the keys feel in use, and the cases with the key
 
 The stock firmware's own NXDN mode, which AnyTone hasn't released, can be turned on behind a PIN from Settings >
 Radio Set > Other Func > NXDN Access, in every release from 1.3.0. It has its own page: [nxdn.md](nxdn.md).
+
+## 16. Brandmeister AirSecurity
+
+One key, then PTT, sends Brandmeister's AirSecurity authorisation call with the current code, then the radio returns to
+the talk group it had. The seed is written with Codeplug Studio. It has its own page: [airsecurity.md](airsecurity.md).
