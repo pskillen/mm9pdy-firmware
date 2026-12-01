@@ -8,6 +8,8 @@ Most mods do nothing until you assign a key to them in the CPS. With no keys ass
 apart from the release name on the power-on screen, the star-key timeslot toggle and, from 1.2.0, the channel screen
 in the single display (below).
 
+What the stock tone options (key tone, talk permit, call-end tones and the rest) do is on [tones.md](tones.md).
+
 > **Changed in 1.2.0: the channel screen with one channel on screen (CPS "sub channel" off), for everyone.** Every
 > channel now shows three lines, whether or not any keys are assigned: the channel name; the talk group (digital) or
 > the receive frequency (analogue); and the zone name on a small centred line underneath. Before, line 2 showed the
@@ -367,6 +369,12 @@ Not yet tried on a radio: whether the headset's microphone is fully out of the t
 radio's PTT depends on the Bluetooth module. Also not yet tried: the sub PTT and the PTT on a hand microphone (they should
 act like the main PTT), and the "first PTT decides" rule with both PTTs in use.
 
+**Tones during a transmission.** With a headset connected, a tone that plays while you transmit (the talk-permit beep, the
+time-out pre-alert, an alert arriving during the over) used to leave the microphone muted for the rest of the transmission,
+so the other end heard nothing after the beep. Now the microphone comes back as soon as the tone ends: the headset's, or the
+radio's own with BT Int Mic On and the radio's PTT. It is still muted while the tone sounds, as on stock. There is no
+setting. Not yet checked on a radio.
+
 ## 10. S-meter
 
 The radio's signal-strength icon is four coarse steps. The S-meter adds a real reading: a **bar on the channel screen**,
@@ -715,3 +723,81 @@ Radio Set > Other Func > NXDN Access, in every release from 1.3.0. It has its ow
 
 One key, then PTT, sends Brandmeister's AirSecurity authorisation call with the current code, then the radio returns to
 the talk group it had. The seed is written with Codeplug Studio. It has its own page: [airsecurity.md](airsecurity.md).
+
+## 17. Transmit feedback
+
+Stock firmware never says why a transmission stopped. These mods start to.
+
+### Last TX end
+
+**Menu > Settings > Device Info** shows a **Last TX end:** item right after **Mod Ver:**. Its value is why your last transmission
+ended and how long it was, for example `PTT released 1:42`.
+
+| It reads | What happened |
+|---|---|
+| PTT released | You let go of the radio's PTT (rarely, a setting change during a transmission ends it and reads this too) |
+| BT PTT released | You let go of the headset's button |
+| BT link lost | The headset connection dropped during the transmission |
+| Timeout (TOT) | The time-out timer ended it |
+| Radio ended | The radio stopped it without you releasing PTT (the cause is not known) |
+| No repeater | The repeater did not answer: "Repeater not Found!" |
+| No confirm | A private call was not confirmed: "Connect Fail!" |
+| Other | Anything else, for example a VOX transmission |
+| None yet | Nothing has been sent since the radio was switched on |
+
+The length is minutes and seconds, from the first key-up (on a repeater, the first wake-up attempt) to the end; past
+99:59 it reads `99:59+`. The value is kept only until the radio is switched off. It changes nothing else: there is no
+setting and no key to assign.
+
+![Device Info with Last TX end](images/tx-feedback-last-tx-end.png)
+
+Not yet checked on a radio.
+
+### Release Tone
+
+**Menu > Settings > Radio Set > Voice Func > Release Tone**, near the end of the list: **Off** (the default) or **On**.
+
+With it On, the radio plays one short, low blip on its own speaker after you let go of PTT, once it has stopped
+transmitting. It tells you the over really ended, the way a roger beep does on other radios, but it is never transmitted:
+only you hear it. On a repeater it comes while the repeater is still holding the channel.
+
+It plays only when **you** ended the over by releasing PTT, on the radio or on a Bluetooth headset. It does not play:
+
+- after a VOX transmission;
+- when the time-out timer, a lost headset connection, a repeater that did not answer, a private call that was not confirmed,
+  or anything else the radio decided ended the transmission;
+- when you press PTT again straight away (a quick double press or a bouncing button never beeps);
+- in Repeater Mode.
+
+Stock's **Key Tone** setting does not silence it: only this row does. It is quieter than the stock beeps and follows the
+volume knob like them.
+
+![Voice Func with Release Tone and TX Warning](images/tx-feedback-voice-func.png)
+
+Not yet checked on a radio.
+
+### TX Warning
+
+**Menu > Settings > Radio Set > Voice Func > TX Warning**, the last row of the list: **On** (the default) or **Off**. It
+gives you two sounds on the radio's own speaker; neither is ever transmitted.
+
+**The "uh-oh"**, a falling two-tone (high, then low): your radio has stopped transmitting but you are still holding PTT.
+Whatever you say now is not going out. It plays at once, then again every 2 seconds, for as long as you hold PTT. Let go
+(or press PTT again to start a new transmission) and it stops.
+
+- **After a time-out:** the radio's own time-out beeps come first; the uh-oh follows 2 seconds after them, and repeats
+  until you let go.
+- **A repeater that did not answer, or a private call that was not confirmed:** the three pips (below) first, then the
+  uh-oh 2 seconds after them while you still hold PTT.
+- **Keyed on a Bluetooth headset's button, the headset connection drops:** one uh-oh, not repeated (the radio can no
+  longer tell when you let go of that button).
+
+**Three low pips:** the call failed. They play when the radio shows **Repeater not Found!** (the repeater did not answer,
+including when you let go of PTT while it was still trying) or **Connect Fail!** (a private call was not confirmed),
+once the radio has stopped transmitting. They take the place of the stock beep at those moments, and they play even with
+stock's **Key Tone** set to Off. The stock popups are unchanged.
+
+With the row **Off**, every beep is stock's again. In **Repeater Mode** none of these sounds play. Last TX end on Device
+Info records the reason either way.
+
+Not yet checked on a radio.

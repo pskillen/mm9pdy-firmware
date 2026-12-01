@@ -3,6 +3,26 @@
   "releases": [
     {
       "radioId": "anytone-at-d890uv",
+      "version": "1.3.4",
+      "channel": "final",
+      "patchName": "anytone-d890-firmware",
+      "patchFile": "d890-fw-1.3.4.patch.json",
+      "patchPath": "releases/anytone-at-d890uv/d890-fw-1.3.4.patch.json",
+      "patchSha256": "f55e4ff5bbfc402693e25b116426fa9df70874d81060e6678598bfa77df7d6ce",
+      "stockVersion": "V1.05 (20260521)",
+      "publishedOn": "2026-12-01",
+      "summary": "The radio now tells you when a transmission fails or ends, a Bluetooth headset no longer goes silent after the talk-permit beep, and RX match TG no longer shows false missed calls.",
+      "verifyHint": "After the radio restarts, Device Info > Mod Ver shows \"mm9pdy-1.3.4\".",
+      "resultSha256": {
+        "cdd": "b4eabe41355757983ed0938c9235ddc80b208be76b4b6ad4ecdfcc2f4fc60639",
+        "cdi": "a9adf3bb0030a9abe8b6eeec879f4695720aa24126049e28edef8d765c81f3e7",
+        "spi": "88447495fde12a92898b9acb39e52bd02025170c3ea3573b0a89224411ec6d47"
+      },
+      "notesPath": "releases/anytone-at-d890uv/d890-fw-1.3.4.md",
+      "notes": "The 1.3.4 release of the AT-D890UV firmware mods. It applies to the stock **V1.05** package (20260521) only. Everything in 1.3.3 is also in this build.\n\n**What's changed**\n\n- **TX Warning:** Settings > Radio Set > Voice Func > TX Warning (On by default). When a call fails to start (\"Repeater not Found!\", \"Connect Fail!\"), three low pips replace the stock beep, so you know to key up again. When the radio stops transmitting while you still hold PTT, a falling two-tone plays every 2 seconds until you let go. Off: the stock beeps. The failed-start pips are checked on a radio; the held-PTT two-tone is not yet.\n- **Release Tone:** Settings > Radio Set > Voice Func > Release Tone (Off by default). On: a short, low, quiet blip on the radio's speaker after you let go of PTT and the radio has stopped transmitting. It is never transmitted. Not yet checked on a radio.\n- **Last TX end:** Menu > Settings > Device Info shows why your last transmission ended and how long it was, for example `PTT released 1:42`. It is kept until power-off. Not yet checked on a radio.\n- **Bluetooth headset: no more silent transmissions after the talk-permit beep.** With a headset connected, a tone during a transmission no longer leaves the microphone muted for the rest of it. There is no setting. Not yet checked on a radio.\n- **RX match TG: no more false missed private calls.** With Quick Filters RX match set to TG, group calls on another talk group of the channel's RX group list no longer show up as a missed (or incoming) private call. After a Brandmeister AirSecurity call, the selected talk group is heard again. Not yet checked on a radio.\n- **New guide page: what the tone options do.** It covers every stock tone and beep option, when each really plays, and the programming-software options that do nothing.\n\n**Checking it worked:** after the radio restarts, Device Info > Mod Ver shows `mm9pdy-1.3.4`.\n\n**Going back to stock:** flash stock V1.05 from this page, or use the official CPS.\n"
+    },
+    {
+      "radioId": "anytone-at-d890uv",
       "version": "1.3.3",
       "channel": "final",
       "patchName": "anytone-d890-firmware",
