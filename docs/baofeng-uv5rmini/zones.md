@@ -1,7 +1,7 @@
 # Zones
 
 <!-- variant-status:start -->
-> **Availability by radio:** NRF, Firmware V0.27, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.04, Hardware V1.7: latest release 1.1.0.
+> **Availability by radio:** NRF, Firmware V0.27, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.04, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.05, Hardware V1.7: latest release 1.1.0.
 <!-- variant-status:end -->
 
 Zones let each side of the radio work with a named group of channels instead of all of them. With side A in a zone
@@ -9,7 +9,7 @@ called "HOME", Up and Down on side A visit only HOME's channels, while side B ca
 
 Zones need the MM9PDY firmware for the UV-5R Mini, release 1.0.0 or later (scan lists, zone order and nuisance
 delete need 1.1.0), which is for radios that came with Hardware `V1.7`
-and suffix `NRF` with Firmware `V0.27`, or suffix `NRFB` with Firmware `V0.04` (see [the first page](README.md#read-this-first)).
+and suffix `NRF` with Firmware `V0.27`, or suffix `NRFB` with Firmware `V0.04` or `V0.05` (see [the first page](README.md#read-this-first)).
 
 ## Setting up zones
 

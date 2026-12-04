@@ -1,7 +1,7 @@
 # Recovery
 
 <!-- variant-status:start -->
-> **Availability by radio:** NRF, Firmware V0.27, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.04, Hardware V1.7: latest release 1.1.0.
+> **Availability by radio:** NRF, Firmware V0.27, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.04, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.05, Hardware V1.7: latest release 1.1.0.
 <!-- variant-status:end -->
 
 **Not yet checked on a radio.** Every step below is a plan, not a record.
@@ -31,9 +31,21 @@ the build name under the stock lines (the build name alone up to 1.0.0) mean it 
 - **"Not for this radio's key."** The files do not fit this radio, and nothing was written. Check that you chose
   the right release and stock file for your radio.
 
-## The red TX light came on while entering update mode
+## A V0.05 radio was sent the V0.04 file
 
-Switch the radio off at once. The keys were not pressed together, or not held while switching on. Try again: hold
+A radio with Firmware `V0.05` (the Mini 5) does not refuse the file for V0.04 radios: it erases its own firmware, the
+update fails, and the radio does not start. Today's Codeplug Studio can do this, because it takes a V0.05 radio for a
+V0.04 one ([the first page](README.md#read-this-first)).
+
+**Not yet checked on a radio.** Leave the radio as it is and keep the stock file `stock-nrfb-v0.05.ufw`
+([install.md](install.md#what-you-need)). When a Studio release supports V0.05 radios, install the V0.05 file as in
+[The update stopped part way](#the-update-stopped-part-way): the radio takes the right file without the case being
+opened.
+
+## The normal screen appeared while entering update mode
+
+Switch the radio off at once: with **PTT-A** held, a radio that starts normally can transmit. The keys were not
+pressed together, or not held while switching on. Try again: hold
 **PTT-A** and **=** first, then switch on.
 
 ## When it needs a repair with the case open

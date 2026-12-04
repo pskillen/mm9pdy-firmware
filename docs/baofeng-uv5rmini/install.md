@@ -1,12 +1,17 @@
 # Installing
 
 <!-- variant-status:start -->
-> **Availability by radio:** NRF, Firmware V0.27, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.04, Hardware V1.7: latest release 1.1.0.
+> **Availability by radio:** NRF, Firmware V0.27, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.04, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.05, Hardware V1.7: latest release 1.1.0.
 <!-- variant-status:end -->
 
 Release 1.1.0 is for the **UV-5R Mini** with Hardware `V1.7` and either Firmware `V0.27` with suffix `NRF`, or
-Firmware `V0.04` with suffix `NRFB`. Check **MENU > Radio Info** for Firmware and Hardware, and the hold-8 power-on screen for the suffix. Other Minis
+Firmware `V0.04` or `V0.05` with suffix `NRFB`. Check **MENU > Radio Info** for Firmware and Hardware, and the hold-8 power-on screen for the suffix. Other Minis
 are not supported yet.
+
+**A radio with Firmware `V0.05` (the Mini 5): stop here.** Codeplug Studio cannot install 1.1.0 on it yet. Today's
+Studio takes it for a V0.04 radio and would send it the V0.04 file, which the radio does not refuse: it erases its own
+firmware and cannot start until the right file is installed. Wait for a Studio release that says it supports V0.05;
+these steps will then apply to it too. Meanwhile you can get its stock firmware file ready (below).
 
 Steps marked *Not yet checked on a radio* are a plan, not a record. Steps marked *Checked on a radio once, with test
 builds* were done once, with test builds that differ from a release only in the build name. Do not rely on any of it
@@ -18,15 +23,19 @@ Steps marked *Checked on a radio with the 1.1.0 release candidate* were performe
 ## What you need
 
 - A UV-5R Mini with a combination on [the first page](README.md#read-this-first): suffix `NRF` with Firmware `V0.27`,
-  or suffix `NRFB` with Firmware `V0.04`, and Hardware `V1.7`. Note all three down before you start.
+  or suffix `NRFB` with Firmware `V0.04` (Firmware `V0.05`: not with today's Studio, see above), and Hardware `V1.7`.
+  Note all three down before you start.
 - A fully charged battery. The update takes about 3 minutes, and the battery must not run out or be moved during it.
 - The radio's programming cable.
 - A computer with Chrome or Edge, which can talk to the cable from a web page.
 - The stock firmware file for your radio: `stock-nrf-v0.27.ufw` for a V0.27 radio, `stock-nrfb-v0.04.ufw` for a
-  V0.04 radio.
+  V0.04 radio, `stock-nrfb-v0.05.ufw` for a V0.05 radio.
   Baofeng does not publish the Mini's stock firmware, and this project does not host it. Codeplug Studio's stock
   file step links to an unofficial copy shared by a third party. Whichever copy you use, Studio checks it against the
-  exact file it expects and refuses anything else.
+  exact file it expects and refuses anything else. Until Studio supports V0.05 radios, the V0.05 file is here:
+  [stock-nrfb-v0.05.ufw](https://mega.nz/file/RlNzWSRL#QL3ljcDdDuRnRi1a9hWwPLThwAUftjXgWS6pbFAkMgg), an unofficial
+  copy shared by a third party on Mega, not by Baofeng or this project. Its SHA-256 is
+  `054bddccd181b615b6f367179fada95f67b4f1b8611153e4f3d2836b86222772` (504,832 bytes).
 - Time to do it without being interrupted.
 
 ## 1. Before you start
@@ -59,11 +68,13 @@ Steps marked *Checked on a radio with the 1.1.0 release candidate* were performe
 5. **Checked on a radio with the 1.0.0 release.**
    Put the radio into update mode: switch it off, hold **PTT-A** and
    **=** together, and switch it on. Let go when the screen shows a computer picture and `UPDATE...`.
-   If the red TX light comes on, or the normal screen appears, switch the radio off at once and try again.
+   If the normal screen appears instead, switch the radio off at once and try again: with **PTT-A** held, a radio
+   that starts normally can transmit.
 6. **Checked on a radio with the 1.0.0 release.**
    Press **Connect and flash** in Studio and choose the cable's port.
    The radio drives the update from here: it takes about 3 minutes. Do not touch the radio, the cable or the battery
-   until Studio says it has finished and the radio shows its normal screen.
+   until Studio says it has finished and the radio shows its normal screen. The red light may come on during the
+   update; that is normal while the screen shows `UPDATE...`, so leave the radio alone.
 
 If the update is cut part way (the cable comes out, the battery runs down), see [recovery.md](recovery.md): you can
 carry on with the same files.
@@ -79,7 +90,7 @@ refused before anything is written ("not for this radio's key").
 2. **Checked on a radio with the 1.0.0 release and the 1.1.0 release candidate.** On a V0.27 radio, 1.0.0 shows the build name alone, without the
    `MM9PDY mod` line.
    Switch the radio off and on again. The bottom of the power-on screen shows `MM9PDY mod` and under it the
-   build name, for example `v0.27-NRF-1.1.0` or `v0.04-NRFB-1.1.0`.
+   build name, for example `v0.27-NRF-1.1.0`, `v0.04-NRFB-1.1.0` or `v0.05-NRFB-1.1.0`.
 3. **Checked on a radio with the 1.0.0 release and the 1.1.0 release candidate.** On a V0.27 radio, 1.0.0 shows the build name alone, without the
    `MM9PDY mod` line.
    Press **MENU**, then **UP** to **Radio Info**, then **MENU**. Under the stock lines, `MM9PDY mod` and the same

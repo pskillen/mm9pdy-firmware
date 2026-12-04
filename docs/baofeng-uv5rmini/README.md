@@ -1,7 +1,7 @@
 # Baofeng UV-5R Mini (MM9PDY)
 
 <!-- variant-status:start -->
-> **Availability by radio:** NRF, Firmware V0.27, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.04, Hardware V1.7: latest release 1.1.0.
+> **Availability by radio:** NRF, Firmware V0.27, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.04, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.05, Hardware V1.7: latest release 1.1.0.
 <!-- variant-status:end -->
 
 A small, free modification of the Baofeng UV-5R Mini's own firmware. It adds zones (named groups of channels for
@@ -10,8 +10,11 @@ programmable centre button, a Quick Access list and three watch modes, and names
 [Codeplug Studio](https://codeplug.mm9pdy.net) and the radio's programming cable.
 
 Release 1.1.0 is for the **UV-5R Mini** with Hardware `V1.7` and either Firmware `V0.27` with suffix `NRF`, or
-Firmware `V0.04` with suffix `NRFB`. Check Firmware and Hardware in **MENU > Radio Info** and the suffix on the hold-8 power-on screen below. Other Minis
+Firmware `V0.04` or `V0.05` with suffix `NRFB` (V0.05 radios are sold as the Mini 5). Check Firmware and Hardware in **MENU > Radio Info** and the suffix on the hold-8 power-on screen below. Other Minis
 are not supported yet; the UV-5RM and UV-5RH are different radios.
+
+**V0.05 radios (the Mini 5): do not use Codeplug Studio's firmware flasher yet.** Codeplug Studio cannot install
+1.1.0 on them yet, and today's Studio would send them the wrong file ([below](#read-this-first)).
 
 ## What it does
 
@@ -43,13 +46,13 @@ are not supported yet; the UV-5RM and UV-5RH are different radios.
 - **It is a risk.** Writing firmware can leave a radio that does not start. There is a way back for most failures
   ([recovery.md](recovery.md)), but a few need the radio repaired with the case open. You accept the risk, and it is
   your radio. Nothing here is a promise.
-- **Two kinds of UV-5R Mini only.** Release 1.1.0 is for radios that came with one of these exact combinations:
+- **Three kinds of UV-5R Mini only.** Release 1.1.0 is for radios that came with one of these exact combinations:
 
   | What | Must read | Where to see it |
   |---|---|---|
-  | Firmware | `V0.27` or `V0.04` | **MENU**, then **UP** to the last item, **Radio Info**, then **MENU**: the line `Firmware:V0.27` or `Firmware:V0.04` |
+  | Firmware | `V0.27`, `V0.04` or `V0.05` | **MENU**, then **UP** to the last item, **Radio Info**, then **MENU**: the line `Firmware:V0.27`, `Firmware:V0.04` or `Firmware:V0.05` |
   | Hardware | `V1.7` | The same screen: the line `Hardware:V1.7` |
-  | Suffix | `NRF` with `V0.27`, `NRFB` with `V0.04` | A hidden screen: switch the radio off, hold **8** while you switch it on, and for about a second it shows `5RMINI NRF` or `5RMINI NRFB` |
+  | Suffix | `NRF` with `V0.27`, `NRFB` with `V0.04` or `V0.05` | A hidden screen: switch the radio off, hold **8** while you switch it on, and for about a second it shows `5RMINI NRF` or `5RMINI NRFB` |
 
   The suffix screen goes by quickly. Switch off and do it again if you miss it, or film it with a phone. Release your
   finger from **8** whenever you like; the radio carries on starting normally.
@@ -59,6 +62,11 @@ are not supported yet; the UV-5RM and UV-5RH are different radios.
 - **Studio can't read these from a stock radio.** On a first install it asks you for the suffix and the Hardware line,
   so read them off the radio before you start; never guess. A radio already running an MM9PDY build tells Studio
   itself.
+- **V0.05 radios (the Mini 5) must wait for Studio.** Today's Codeplug Studio does not know V0.05 radios. It takes one
+  for a V0.04 radio, because both show `5RMINI NRFB` and `Hardware:V1.7`, and would send it the V0.04 file. A V0.05
+  radio does not refuse that file: it erases its own firmware and cannot start until the right file is installed. Do
+  not use Studio's firmware flasher on a V0.05 radio, to install or to go back to stock, until a Studio release says
+  it supports V0.05. Writing channels with Studio is not affected.
 - **Writing firmware does not touch your channels.** Channels, settings and calibration stay as they are. Take a
   backup with Codeplug Studio before you start anyway.
 - **Keep a way back.** Keep the stock firmware file (see [install.md](install.md#what-you-need)) and the release's to-stock file

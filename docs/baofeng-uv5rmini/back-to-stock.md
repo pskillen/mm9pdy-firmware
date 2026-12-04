@@ -1,18 +1,21 @@
 # Back to stock
 
 <!-- variant-status:start -->
-> **Availability by radio:** NRF, Firmware V0.27, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.04, Hardware V1.7: latest release 1.1.0.
+> **Availability by radio:** NRF, Firmware V0.27, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.04, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.05, Hardware V1.7: latest release 1.1.0.
 <!-- variant-status:end -->
 
 Steps marked *Not yet checked on a radio* are a plan, not a record. Steps marked *Checked on a radio with the
 1.0.0 release* were performed on a radio with that release.
 
-Going back puts the maker's own firmware (Firmware `V0.27` or `V0.04`, as the radio came) back on the radio. It is there for emergencies, for
+Going back puts the maker's own firmware (Firmware `V0.27`, `V0.04` or `V0.05`, as the radio came) back on the radio. It is there for emergencies, for
 example if a release has a fault you can't live with. It leaves your channels and settings alone.
 
 Each release is published with a **to-stock file** for the radios it supports. Use the one from the release your radio
 runs, together with your stock firmware file (see [install.md](install.md#what-you-need)). Codeplug Studio's
 **Back to stock** is the only way back this project supports.
+
+**On a V0.05 radio (the Mini 5), wait for a Studio release that supports V0.05.** Today's Studio takes a V0.05 radio
+for a V0.04 one and would send it the wrong file ([the first page](README.md#read-this-first)).
 
 ## With Codeplug Studio
 
@@ -36,7 +39,7 @@ runs, together with your stock firmware file (see [install.md](install.md#what-y
 1. **Checked on a radio with the 1.0.0 release.**
    The power-on screen no longer shows `MM9PDY mod` or an MM9PDY build name.
 2. **Checked on a radio with the 1.0.0 release.**
-   Radio Info shows `Firmware:V0.27` (or `Firmware:V0.04`) and `Hardware:V1.7`, with no fourth line.
+   Radio Info shows `Firmware:V0.27` (or `Firmware:V0.04` or `Firmware:V0.05`) and `Hardware:V1.7`, with no fourth line.
 3. **Checked on a radio with the 1.0.0 release.**
    The menu has no Zones item, and Up and Down step through every channel.
 
