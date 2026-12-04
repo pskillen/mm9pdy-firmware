@@ -27,6 +27,12 @@
         "stockVersion": "v0.04 (NRFB)",
         "fileLabel": "nrfb-v0.04-hw1.7",
         "shows": "NRFB, Firmware V0.04, Hardware V1.7"
+      },
+      "nrfb-v0.05": {
+        "layout": "L3",
+        "stockVersion": "v0.05 (NRFB)",
+        "fileLabel": "nrfb-v0.05-hw1.7",
+        "shows": "NRFB, Firmware V0.05, Hardware V1.7"
       }
     }
   },
