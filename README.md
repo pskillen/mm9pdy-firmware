@@ -8,7 +8,7 @@ features added. Everything else behaves as stock. You install it from the browse
 |---|---|---|---|
 | AnyTone AT-D890UV | V1.05 (20260521) | [docs/anytone-at-d890uv](docs/anytone-at-d890uv/README.md) | [releases/anytone-at-d890uv](releases/anytone-at-d890uv) |
 | Baofeng DM-32UV | v1.01.048 | [docs/baofeng-dm32uv](docs/baofeng-dm32uv/README.md) | [releases/baofeng-dm32uv](releases/baofeng-dm32uv) |
-| Baofeng UV-5R Mini | V0.27 (NRF) or V0.04 (NRFB), Hardware V1.7 | [docs/baofeng-uv5rmini](docs/baofeng-uv5rmini/README.md) | [releases/baofeng-uv5rmini](releases/baofeng-uv5rmini) |
+| Baofeng UV-5R Mini | V0.27 (NRF), V0.04 (NRFB) or V0.05 (NRFB, the Mini 5), Hardware V1.7 | [docs/baofeng-uv5rmini](docs/baofeng-uv5rmini/README.md) | [releases/baofeng-uv5rmini](releases/baofeng-uv5rmini) |
 | Retevis RT95 front panel (LCD) | LCD V1.41 (20231202) | [docs/retevis-rt95-head](docs/retevis-rt95-head/README.md) | [releases/retevis-rt95-head](releases/retevis-rt95-head) |
 | Retevis RT95 main board (RF CPU), for the audio level meter | MAIN V1.61 (20231202) | [docs/retevis-rt95-head](docs/retevis-rt95-head/install.md) | [releases/retevis-rt95-main](releases/retevis-rt95-main) |
 
@@ -59,6 +59,8 @@ under [what it does](docs/baofeng-uv5rmini/README.md#what-it-does).
   channel in big digits.
 - **[First install from a stock radio](docs/baofeng-uv5rmini/install.md)** in Codeplug Studio, with the radio's
   programming cable.
+- **Mini 5 supported:** release 1.1.0 is also published for the Mini 5 (suffix NRFB, Hardware V1.7, Firmware V0.05),
+  with the same features. Codeplug Studio 2.24.0 or later is needed for it.
 
 ### Retevis RT95 (also sold as the AnyTone AT-778UV)
 
