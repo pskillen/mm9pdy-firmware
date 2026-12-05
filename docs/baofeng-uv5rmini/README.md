@@ -13,8 +13,7 @@ Release 1.1.0 is for the **UV-5R Mini** with Hardware `V1.7` and either Firmware
 Firmware `V0.04` or `V0.05` with suffix `NRFB` (V0.05 radios are sold as the Mini 5). Check Firmware and Hardware in **MENU > Radio Info** and the suffix on the hold-8 power-on screen below. Other Minis
 are not supported yet; the UV-5RM and UV-5RH are different radios.
 
-**V0.05 radios (the Mini 5): do not use Codeplug Studio's firmware flasher yet.** Codeplug Studio cannot install
-1.1.0 on them yet, and today's Studio would send them the wrong file ([below](#read-this-first)).
+V0.05 radios (the Mini 5) need Codeplug Studio 2.24.0 or later.
 
 ## What it does
 
@@ -59,14 +58,14 @@ are not supported yet; the UV-5RM and UV-5RH are different radios.
 
   Any other combination (for example `5RMINI NRF` with Firmware `V0.04`) is not supported by 1.1.0. Codeplug Studio
   stops and writes nothing. Do not try to work round it.
-- **Studio can't read these from a stock radio.** On a first install it asks you for the suffix and the Hardware line,
-  so read them off the radio before you start; never guess. A radio already running an MM9PDY build tells Studio
-  itself.
-- **V0.05 radios (the Mini 5) must wait for Studio.** Today's Codeplug Studio does not know V0.05 radios. It takes one
-  for a V0.04 radio, because both show `5RMINI NRFB` and `Hardware:V1.7`, and would send it the V0.04 file. A V0.05
-  radio does not refuse that file: it erases its own firmware and cannot start until the right file is installed. Do
-  not use Studio's firmware flasher on a V0.05 radio, to install or to go back to stock, until a Studio release says
-  it supports V0.05. Writing channels with Studio is not affected.
+- **Studio can't read these from a stock radio.** On a first install it asks you for the suffix, the Firmware line
+  and the Hardware line, so read them off the radio before you start; never guess. A radio already running an
+  MM9PDY build tells Studio itself. Studio then sends the radio only the file for its own firmware. The firmware
+  flasher's first step also shows a table of the supported radios, and marks yours once Studio knows it.
+- **V0.05 radios (the Mini 5) need Codeplug Studio 2.24.0 or later.** A V0.05 radio and a V0.04 radio both show
+  `5RMINI NRFB` and `Hardware:V1.7`, and a V0.05 radio does not refuse the V0.04 file: it erases its own firmware and
+  cannot start until the right file is installed. Older Studio versions could send it that file. Studio 2.24.0 and
+  later identify the radio first and do not. If it has happened, see [recovery.md](recovery.md#a-v005-radio-was-sent-the-v004-file).
 - **Writing firmware does not touch your channels.** Channels, settings and calibration stay as they are. Take a
   backup with Codeplug Studio before you start anyway.
 - **Keep a way back.** Keep the stock firmware file (see [install.md](install.md#what-you-need)) and the release's to-stock file

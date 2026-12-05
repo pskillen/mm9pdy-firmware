@@ -14,8 +14,8 @@ Each release is published with a **to-stock file** for the radios it supports. U
 runs, together with your stock firmware file (see [install.md](install.md#what-you-need)). Codeplug Studio's
 **Back to stock** is the only way back this project supports.
 
-**On a V0.05 radio (the Mini 5), wait for a Studio release that supports V0.05.** Today's Studio takes a V0.05 radio
-for a V0.04 one and would send it the wrong file ([the first page](README.md#read-this-first)).
+A V0.05 radio (the Mini 5) needs Codeplug Studio 2.24.0 or later. Studio identifies the radio first and offers only
+the to-stock file for its own firmware.
 
 ## With Codeplug Studio
 
@@ -26,8 +26,9 @@ for a V0.04 one and would send it the wrong file ([the first page](README.md#rea
    Studio offers the published to-stock file for your stock version; you can pick a file instead. Give Studio
    your stock firmware file. Studio checks both and refuses files it does not know.
 3. **Checked on a radio with the 1.0.0 release.**
-   Let Studio read the radio in normal mode. A radio running an MM9PDY build tells
-   Studio which build it has.
+   Let Studio read the radio in normal mode, on **Your radio**. A radio running an MM9PDY build tells
+   Studio which build it has. **Not yet checked on a radio with Studio 2.24.0:** Studio identifies the radio first,
+   then offers only the files for it.
 4. **Checked on a radio with the 1.0.0 release.**
    Put the radio into update mode (switch off, hold **PTT-A** and **=**, switch on,
    let go at the computer picture and `UPDATE...`), then press **Connect and flash**, as in
