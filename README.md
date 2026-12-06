@@ -59,9 +59,11 @@ under [what it does](docs/baofeng-uv5rmini/README.md#what-it-does).
   channel in big digits.
 - **Themes (1.1.1):** a new Single watch screen and six colour themes for every watch mode, chosen from **Theme** in
   the menu.
+- **Signal graph (1.1.2):** a live graph of the last ten seconds of receive
+  strength, opened from Quick Access. It stays open while you transmit.
 - **[First install from a stock radio](docs/baofeng-uv5rmini/install.md)** in Codeplug Studio, with the radio's
   programming cable.
-- **Mini 5 supported:** releases 1.1.0 and 1.1.1 are also published for the Mini 5 (suffix NRFB, Hardware V1.7,
+- **Mini 5 supported:** releases 1.1.0, 1.1.1 and 1.1.2 are also published for the Mini 5 (suffix NRFB, Hardware V1.7,
   Firmware V0.05), with the same features. Codeplug Studio 2.24.0 or later is needed for it.
 
 ### Retevis RT95 (also sold as the AnyTone AT-778UV)
