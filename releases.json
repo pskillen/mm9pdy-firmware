@@ -385,6 +385,30 @@
     },
     {
       "radioId": "baofeng-uv5rmini",
+      "version": "1.1.1",
+      "channel": "final",
+      "patchName": "baofeng-uv5rmini-firmware",
+      "patchFile": "uv5rmini-fw-1.1.1-nrfb-v0.05-hw1.7.patch.json",
+      "patchPath": "releases/baofeng-uv5rmini/uv5rmini-fw-1.1.1-nrfb-v0.05-hw1.7.patch.json",
+      "patchSha256": "3eb4c83ca7069834a45df3320701ca97572baf0a450976663ea10320a017ad9e",
+      "stockVersion": "v0.05 (NRFB)",
+      "layout": "L3",
+      "base": "nrfb-v0.05",
+      "publishedOn": "2026-12-06",
+      "summary": "MM9PDY 1.1.1 for the UV-5R Mini, hardware V1.7, NRF with firmware V0.27, or NRFB with firmware V0.04 or V0.05 (the Mini 5). A new Single watch screen and six colour themes for all three watch modes, chosen from a new Theme menu item.",
+      "verifyHint": "After the radio restarts, Menu > Radio Info shows \"MM9PDY mod\" then \"v0.27-NRF-1.1.1\" (on a V0.04 radio, \"v0.04-NRFB-1.1.1\"; on a V0.05 radio, \"v0.05-NRFB-1.1.1\").",
+      "resultSha256": {
+        "ufw": "b4641adc17e42d830385b516500a2a0ecacf7c6eba3eda53de39e7858f502b19"
+      },
+      "toStock": {
+        "path": "releases/baofeng-uv5rmini/to-stock/uv5rmini-fw-to-stock-nrfb-v0.05-hw1.7-1.1.1.patch.json",
+        "sha256": "bbc7b4afcaa76a688af016cdd76fb7ce68de532ec89a4f1e6c3347cf4cffc016"
+      },
+      "notesPath": "releases/baofeng-uv5rmini/uv5rmini-fw-1.1.1-nrfb-v0.05-hw1.7.md",
+      "notes": "There are three files. `v0.27-NRF-1.1.1` is for radios that show `5RMINI NRF` on the hold-8 power-on screen and `Firmware:V0.27` and `Hardware:V1.7` in Radio Info. `v0.04-NRFB-1.1.1` is for radios that show `5RMINI NRFB`, `Firmware:V0.04` and `Hardware:V1.7`. `v0.05-NRFB-1.1.1` is for radios that show `5RMINI NRFB`, `Firmware:V0.05` and `Hardware:V1.7`, sold as the Mini 5. All three files do the same things. Install with Codeplug Studio 2.24.0 or later; earlier versions take a V0.05 radio for a V0.04 one.\n\n**What's new**\n\n- **A new Single watch screen:** the zone sits in a band at the top, the channel name in a box under it in large letters (a long name uses the normal size, still inside the box), and the frequency below. In VFO mode the frequency is the main readout, in the name's box. A small set of steps at the bottom shows receive strength roughly, and while transmitting shows the power setting: one step for low, two for high.\n- **Six colour themes:** Slate, Amber, Paper, Signal, Cards and Thread. Choose one from **Theme** in the menu, after Zones and before Quick Access. A new radio uses Amber, and the choice is kept when the radio is switched off.\n- **Themed Dual Watch and Dual Monitor:** both sides use the theme too, each with its zone, name, frequency and steps. Dual Watch dims the side not in use; Dual Monitor shows both in full colour.\n- Nothing else changes: zones, scanning, the centre button, Quick Access and the PTT buttons work as in 1.1.0.\n\n**How far it has been checked:** everything passes in an emulator, on all three firmware versions. On a radio, test builds with the same features were installed on a V0.05 radio with the project's own bench tool, not Codeplug Studio, and the new screens and themes were used, including transmitting in VFO and channel mode on both sides. Not checked on a V0.04 or V0.27 radio with this release, and not checked on a radio: installing with Codeplug Studio, back to stock and recovery.\n\n**Checking it worked:** after the radio restarts, Menu > Radio Info shows `MM9PDY mod` then `v0.27-NRF-1.1.1` (on a V0.04 radio, `v0.04-NRFB-1.1.1`; on a V0.05 radio, `v0.05-NRFB-1.1.1`). The Firmware and Hardware rows are unchanged.\n\n**Going back to stock:** use **Back to stock** in Codeplug Studio's firmware flasher, with the to-stock file published with this release and your stock firmware file. It is meant for emergencies. If you put the maker's firmware back, a radio left in Single watch shows Dual Watch.\n\n**Stock firmware file for V0.05 radios:** `stock-nrfb-v0.05.ufw`. Baofeng does not publish it; the install page links an unofficial copy shared by a third party. Keep it: you will need it to install this release and to go back to stock.\n"
+    },
+    {
+      "radioId": "baofeng-uv5rmini",
       "version": "1.1.0",
       "channel": "final",
       "patchName": "baofeng-uv5rmini-firmware",
