@@ -361,6 +361,30 @@
     },
     {
       "radioId": "baofeng-uv5rmini",
+      "version": "1.1.2",
+      "channel": "final",
+      "patchName": "baofeng-uv5rmini-firmware",
+      "patchFile": "uv5rmini-fw-1.1.2-nrfb-v0.04-hw1.7.patch.json",
+      "patchPath": "releases/baofeng-uv5rmini/uv5rmini-fw-1.1.2-nrfb-v0.04-hw1.7.patch.json",
+      "patchSha256": "d5009979c8efa4847fa367b69ae0a811e973981b143806e0ea1f079d0c0a67cf",
+      "stockVersion": "v0.04 (NRFB)",
+      "layout": "L1",
+      "base": "nrfb-v0.04",
+      "publishedOn": "2026-12-06",
+      "summary": "MM9PDY 1.1.2 for the UV-5R Mini, hardware V1.7, NRF with firmware V0.27, or NRFB with firmware V0.04 or V0.05 (the Mini 5). A live receive signal graph, opened from Quick Access.",
+      "verifyHint": "After the radio restarts, Menu > Radio Info shows \"MM9PDY mod\" then \"v0.27-NRF-1.1.2\" (on a V0.04 radio, \"v0.04-NRFB-1.1.2\"; on a V0.05 radio, \"v0.05-NRFB-1.1.2\").",
+      "resultSha256": {
+        "ufw": "3d7d8e79146226acb2a11eacd494d3410c95f629b2921187ff3fdee9d084c7fc"
+      },
+      "toStock": {
+        "path": "releases/baofeng-uv5rmini/to-stock/uv5rmini-fw-to-stock-nrfb-v0.04-hw1.7-1.1.2.patch.json",
+        "sha256": "b672792a6885c12a907d6035378469af3cd82c5d8850de9e3912749ece95a612"
+      },
+      "notesPath": "releases/baofeng-uv5rmini/uv5rmini-fw-1.1.2-nrfb-v0.04-hw1.7.md",
+      "notes": "There are three files. `v0.27-NRF-1.1.2` is for radios that show `5RMINI NRF` on the hold-8 power-on screen and `Firmware:V0.27` and `Hardware:V1.7` in Radio Info. `v0.04-NRFB-1.1.2` is for radios that show `5RMINI NRFB`, `Firmware:V0.04` and `Hardware:V1.7`. `v0.05-NRFB-1.1.2` is for radios that show `5RMINI NRFB`, `Firmware:V0.05` and `Hardware:V1.7`, sold as the Mini 5. All three files do the same things. Install with Codeplug Studio 2.24.0 or later; earlier versions take a V0.05 radio for a V0.04 one.\n\n**What's new**\n\n- **Signal graph:** a new **Signal graph** row in Quick Access opens a live graph of the last ten seconds of receive strength for the selected side, in approximate dBm, drawn in the current colour theme. **UP** pauses and resumes it, **DOWN** clears it and **EXIT** goes back to the watch screen. It stays open while you transmit and marks the transmission on the graph.\n- While the graph is open the receiver stays awake and the backlight stays on, so it uses more battery. Power Save and the backlight timeout come back when you leave it.\n- Nothing else changes: zones, scanning, the centre button, the watch modes and themes work as in 1.1.1.\n\n**How far it has been checked:** everything passes in an emulator, on all three firmware versions. On a radio, test builds with the same features were installed on a V0.05 radio with the project's own bench tool, not Codeplug Studio, and the graph was used, including transmitting with it open. Not checked on a V0.04 or V0.27 radio with this release, and not checked on a radio: installing with Codeplug Studio, back to stock and recovery.\n\n**Checking it worked:** after the radio restarts, Menu > Radio Info shows `MM9PDY mod` then `v0.27-NRF-1.1.2` (on a V0.04 radio, `v0.04-NRFB-1.1.2`; on a V0.05 radio, `v0.05-NRFB-1.1.2`). The Firmware and Hardware rows are unchanged.\n\n**Going back to stock:** use **Back to stock** in Codeplug Studio's firmware flasher, with the to-stock file published with this release and your stock firmware file. It is meant for emergencies. If you put the maker's firmware back, a radio left in Single watch shows Dual Watch.\n\n**Stock firmware file for V0.05 radios:** `stock-nrfb-v0.05.ufw`. Baofeng does not publish it; the install page links an unofficial copy shared by a third party. Keep it: you will need it to install this release and to go back to stock.\n"
+    },
+    {
+      "radioId": "baofeng-uv5rmini",
       "version": "1.1.1",
       "channel": "final",
       "patchName": "baofeng-uv5rmini-firmware",

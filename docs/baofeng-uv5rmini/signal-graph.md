@@ -1,7 +1,7 @@
 # Signal graph
 
 <!-- variant-status:start -->
-> **Availability by radio:** NRF, Firmware V0.27, Hardware V1.7: latest release 1.1.2. NRFB, Firmware V0.04, Hardware V1.7: latest release 1.1.1. NRFB, Firmware V0.05, Hardware V1.7: latest release 1.1.1.
+> **Availability by radio:** NRF, Firmware V0.27, Hardware V1.7: latest release 1.1.2. NRFB, Firmware V0.04, Hardware V1.7: latest release 1.1.2. NRFB, Firmware V0.05, Hardware V1.7: latest release 1.1.1.
 <!-- variant-status:end -->
 
 The signal graph shows the last ten seconds of receive signal strength for the selected side. It is in
