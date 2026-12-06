@@ -57,10 +57,12 @@ under [what it does](docs/baofeng-uv5rmini/README.md#what-it-does).
 - **Centre button:** choose what a tap and a hold do. The flashlight now switches on and off.
 - **Quick Access and watch modes:** scan, light, monitor and the watch mode in one short list; Single watch shows one
   channel in big digits.
+- **Themes (1.1.1):** a new Single watch screen and six colour themes for every watch mode, chosen from **Theme** in
+  the menu.
 - **[First install from a stock radio](docs/baofeng-uv5rmini/install.md)** in Codeplug Studio, with the radio's
   programming cable.
-- **Mini 5 supported:** release 1.1.0 is also published for the Mini 5 (suffix NRFB, Hardware V1.7, Firmware V0.05),
-  with the same features. Codeplug Studio 2.24.0 or later is needed for it.
+- **Mini 5 supported:** releases 1.1.0 and 1.1.1 are also published for the Mini 5 (suffix NRFB, Hardware V1.7,
+  Firmware V0.05), with the same features. Codeplug Studio 2.24.0 or later is needed for it.
 
 ### Retevis RT95 (also sold as the AnyTone AT-778UV)
 
