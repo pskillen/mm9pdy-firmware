@@ -1,10 +1,10 @@
 # Installing
 
 <!-- variant-status:start -->
-> **Availability by radio:** NRF, Firmware V0.27, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.04, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.05, Hardware V1.7: latest release 1.1.0.
+> **Availability by radio:** NRF, Firmware V0.27, Hardware V1.7: latest release 1.1.1. NRFB, Firmware V0.04, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.05, Hardware V1.7: latest release 1.1.0.
 <!-- variant-status:end -->
 
-Release 1.1.0 is for the **UV-5R Mini** with Hardware `V1.7` and either Firmware `V0.27` with suffix `NRF`, or
+Release 1.1.1 is for the **UV-5R Mini** with Hardware `V1.7` and either Firmware `V0.27` with suffix `NRF`, or
 Firmware `V0.04` or `V0.05` with suffix `NRFB`. Check **MENU > Radio Info** for Firmware and Hardware, and the hold-8 power-on screen for the suffix. Other Minis
 are not supported yet.
 
@@ -92,7 +92,7 @@ refused before anything is written ("not for this radio's key").
 2. **Checked on a radio with the 1.0.0 release and the 1.1.0 release candidate.** On a V0.27 radio, 1.0.0 shows the build name alone, without the
    `MM9PDY mod` line.
    Switch the radio off and on again. The bottom of the power-on screen shows `MM9PDY mod` and under it the
-   build name, for example `v0.27-NRF-1.1.0`, `v0.04-NRFB-1.1.0` or `v0.05-NRFB-1.1.0`.
+   build name, for example `v0.27-NRF-1.1.1`, `v0.04-NRFB-1.1.1` or `v0.05-NRFB-1.1.1`.
 3. **Checked on a radio with the 1.0.0 release and the 1.1.0 release candidate.** On a V0.27 radio, 1.0.0 shows the build name alone, without the
    `MM9PDY mod` line.
    Press **MENU**, then **UP** to **Radio Info**, then **MENU**. Under the stock lines, `MM9PDY mod` and the same

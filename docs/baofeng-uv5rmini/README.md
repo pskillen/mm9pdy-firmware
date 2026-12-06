@@ -1,15 +1,15 @@
 # Baofeng UV-5R Mini (MM9PDY)
 
 <!-- variant-status:start -->
-> **Availability by radio:** NRF, Firmware V0.27, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.04, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.05, Hardware V1.7: latest release 1.1.0.
+> **Availability by radio:** NRF, Firmware V0.27, Hardware V1.7: latest release 1.1.1. NRFB, Firmware V0.04, Hardware V1.7: latest release 1.1.0. NRFB, Firmware V0.05, Hardware V1.7: latest release 1.1.0.
 <!-- variant-status:end -->
 
 A small, free modification of the Baofeng UV-5R Mini's own firmware. It adds zones (named groups of channels for
 each side of the radio, each with its own scan list and channel order), nuisance delete while scanning, a
-programmable centre button, a Quick Access list and three watch modes, and names the build in Radio Info. Everything else works as the maker made it. It is written to the radio with
+programmable centre button, a Quick Access list, three watch modes and six colour themes for the watch screens, and names the build in Radio Info. Everything else works as the maker made it. It is written to the radio with
 [Codeplug Studio](https://codeplug.mm9pdy.net) and the radio's programming cable.
 
-Release 1.1.0 is for the **UV-5R Mini** with Hardware `V1.7` and either Firmware `V0.27` with suffix `NRF`, or
+Release 1.1.1 is for the **UV-5R Mini** with Hardware `V1.7` and either Firmware `V0.27` with suffix `NRF`, or
 Firmware `V0.04` or `V0.05` with suffix `NRFB` (V0.05 radios are sold as the Mini 5). Check Firmware and Hardware in **MENU > Radio Info** and the suffix on the hold-8 power-on screen below. Other Minis
 are not supported yet; the UV-5RM and UV-5RH are different radios.
 
@@ -26,6 +26,7 @@ V0.05 radios (the Mini 5) need Codeplug Studio 2.24.0 or later.
 | Centre button | Choose what a tap and a hold of the blue centre button do; the flashlight switches on and off | [centre-button.md](centre-button.md) |
 | Quick Access | A short list, last in the menu or on the centre button: scan, flashlight, monitor, watch mode | [quick-access.md](quick-access.md) |
 | Watch modes | Single watch (one channel, big digits, both PTTs on it), Dual Watch or Dual Monitor | [watch-modes.md](watch-modes.md) |
+| Themes | Six colour themes for the watch screens, chosen from **Theme** in the menu | [watch-modes.md](watch-modes.md#theme) |
 | Build name | The power-on screen and Radio Info show `MM9PDY mod` and which MM9PDY build the radio runs | [install.md](install.md#3-check-it-worked) |
 
 ## Pages
@@ -36,7 +37,7 @@ V0.05 radios (the Mini 5) need Codeplug Studio 2.24.0 or later.
 | [zones.md](zones.md) | Zones: setting them up, choosing one, the zone line, scanning |
 | [centre-button.md](centre-button.md) | The centre button's tap and hold, and the flashlight |
 | [quick-access.md](quick-access.md) | The Quick Access list: opening it and its four rows |
-| [watch-modes.md](watch-modes.md) | Single watch, Dual Watch, Dual Monitor: what each does and how to choose |
+| [watch-modes.md](watch-modes.md) | Single watch, Dual Watch, Dual Monitor: what each does and how to choose; the colour themes |
 | [back-to-stock.md](back-to-stock.md) | Putting the maker's firmware back |
 | [recovery.md](recovery.md) | If an update stops half way, or the radio does not start |
 
@@ -45,7 +46,7 @@ V0.05 radios (the Mini 5) need Codeplug Studio 2.24.0 or later.
 - **It is a risk.** Writing firmware can leave a radio that does not start. There is a way back for most failures
   ([recovery.md](recovery.md)), but a few need the radio repaired with the case open. You accept the risk, and it is
   your radio. Nothing here is a promise.
-- **Three kinds of UV-5R Mini only.** Release 1.1.0 is for radios that came with one of these exact combinations:
+- **Three kinds of UV-5R Mini only.** Release 1.1.1 is for radios that came with one of these exact combinations:
 
   | What | Must read | Where to see it |
   |---|---|---|
@@ -56,7 +57,7 @@ V0.05 radios (the Mini 5) need Codeplug Studio 2.24.0 or later.
   The suffix screen goes by quickly. Switch off and do it again if you miss it, or film it with a phone. Release your
   finger from **8** whenever you like; the radio carries on starting normally.
 
-  Any other combination (for example `5RMINI NRF` with Firmware `V0.04`) is not supported by 1.1.0. Codeplug Studio
+  Any other combination (for example `5RMINI NRF` with Firmware `V0.04`) is not supported by 1.1.1. Codeplug Studio
   stops and writes nothing. Do not try to work round it.
 - **Studio can't read these from a stock radio.** On a first install it asks you for the suffix, the Firmware line
   and the Hardware line, so read them off the radio before you start; never guess. A radio already running an
@@ -73,7 +74,7 @@ V0.05 radios (the Mini 5) need Codeplug Studio 2.24.0 or later.
 - **Release candidates** (versions ending `-rc.1`, `-rc.2`, ...) are for testing and may have faults.
 
 After the MM9PDY firmware is installed, Radio Info shows two small lines under the stock ones: `MM9PDY mod`, then
-the build name, for example `v0.27-NRF-1.1.0`. The power-on screen shows the same two lines along its bottom edge.
+the build name, for example `v0.27-NRF-1.1.1`. The power-on screen shows the same two lines along its bottom edge.
 On a V0.27 radio, releases up to 1.0.0 show the build name alone. The Firmware and Hardware lines and the hold-**8** screen stay the
 same as before.
 
