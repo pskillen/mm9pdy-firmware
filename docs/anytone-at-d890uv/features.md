@@ -304,7 +304,7 @@ Every release is a mod of the stock AnyTone firmware **V1.05**. The radio shows 
   built on. Right after it is an extra item, **Mod Ver:**, with the release name, for example `mm9pdy-1.1.0`. The
   items after it are the stock ones, one place further down.
 
-![Device Info with Firmware Ver: Ver 1.05 and Mod Ver: mm9pdy-1.2.0](images/device-info-mod-ver.png)
+![Device Info with Firmware Ver: Ver 1.05 and Mod Ver: mm9pdy-1.4.0](images/device-info-mod-ver.png)
 
 The name is `mm9pdy-` and the release number, with no `v`. The release number is the same as the published release
 (`1.1.0`, `1.1.0-rc.1`). This is how you tell which release is on the radio, and that it is mm9pdy's firmware and not
@@ -716,8 +716,11 @@ Not yet checked on a radio: how the keys feel in use, and the cases with the key
 
 ## 15. NXDN (open beta)
 
-The stock firmware's own NXDN mode, which AnyTone hasn't released, can be turned on behind a PIN from Settings >
-Radio Set > Other Func > NXDN Access, in every release from 1.3.0. It has its own page: [nxdn.md](nxdn.md).
+The stock firmware's own NXDN mode, which AnyTone hasn't released, is switched on from Settings > Radio Set > Digital
+modes > Protocol, with no PIN after 1.3.4 (1.3.0 to 1.3.4 had one). DMR Func and NXDN Func are both in Radio Set.
+Protocol **Per channel** lets each digital channel be DMR or NXDN: the radio switches when you stay on a channel of
+the other protocol. In dual watch, the side whose digital protocol is unavailable is greyed out until you make it the main side and switch.
+It has its own page: [nxdn.md](nxdn.md).
 
 ## 16. Brandmeister AirSecurity
 
