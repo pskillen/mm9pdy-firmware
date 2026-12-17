@@ -24,7 +24,7 @@ DMR and NXDN handheld. Pick who you talk to without reprogramming, and mix DMR a
 
 - **[Dual mode: DMR and NXDN](docs/anytone-at-d890uv/nxdn.md) (1.4.0):** the radio's own NXDN mode, which AnyTone
   has not released, with no PIN. Each digital channel can be DMR or NXDN and the radio switches for you, and dual
-  watch can hold a DMR and an NXDN channel. Treat NXDN as a beta: it is AnyTone's unreleased code.
+  watch can hold a DMR and an NXDN channel.
 - **[Independent talk groups](docs/anytone-at-d890uv/features.md#2-independent-talk-groups):** program a repeater
   once, step through its talk groups with two keys, and answer a call with **Reply**.
 - **[Star-key timeslot](docs/anytone-at-d890uv/features.md#3-star-key-timeslot-toggle) and
