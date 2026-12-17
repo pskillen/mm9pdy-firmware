@@ -14,13 +14,16 @@ body:
       options:
         - AnyTone AT-D890UV
         - Baofeng DM-32UV
+        - Baofeng UV-5R Mini
+        - Retevis RT95 front panel (LCD)
+        - Retevis RT95 main board (RF CPU)
     validations:
       required: true
   - type: input
     id: version
     attributes:
       label: Release
-      description: The release on the radio, as the power-on screen or Device Info shows it (for example mm9pdy-1.1.0).
+      description: The release on the radio, as its power-on screen or version screen shows it (Device Info, or Radio Info on the UV-5R Mini), for example mm9pdy-1.1.0.
       placeholder: mm9pdy-1.1.0
     validations:
       required: true

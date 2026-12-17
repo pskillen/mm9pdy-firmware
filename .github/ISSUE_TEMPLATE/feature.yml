@@ -10,6 +10,9 @@ body:
       options:
         - AnyTone AT-D890UV
         - Baofeng DM-32UV
+        - Baofeng UV-5R Mini
+        - Retevis RT95 front panel (LCD)
+        - Retevis RT95 main board (RF CPU)
     validations:
       required: true
   - type: textarea
