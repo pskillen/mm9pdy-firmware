@@ -16,6 +16,9 @@ Codeplug Studio read and write the radio as before, and the radio keeps its chan
 | [Star key timeslot](#7-star-key-timeslot) (1.1.0) | Short `*` swaps a digital repeater channel between TS1 and TS2 until you change channel or power off | Checked on the owner's radio for the 1.1.0 release; the full on-air checks are still open |
 | [Timeslot indicator](#8-timeslot-indicator) (1.1.0) | `TS1` or `TS2` next to the `DIG` badge on each digital channel, showing the slot it uses | Checked on the owner's radio for the 1.1.0 release; the full on-air checks are still open |
 | [Timeslot from the talk-group name](#9-timeslot-from-the-talk-group-name) (1.1.0) | A talk group named `... TS1` or `... TS2` puts the channel on that slot while it is selected | Checked on the owner's radio for the 1.1.0 release; the full on-air checks are still open |
+| [RX match and TS filter](#rx-match-and-ts-filter-rows-120-rc1-a-release-candidate) (1.2.0-rc.1) | Two quick-menu rows: which group calls you hear, and whether a repeater channel also listens on its other timeslot | No: emulator only |
+| [A timeslot per RX list member](#9-timeslot-from-the-talk-group-name) (1.2.0-rc.1) | A slot Codeplug Studio stores for a member of the RX group list applies when you step to it | No: emulator only |
+| [Channel distance](#12-channel-distance) (1.2.0-rc.1) | The zone-name row shows how far away the channel's site is and in which direction | No: emulator only |
 | [Version display](#10-which-version-is-installed) (1.1.0) | `mm9pdy-<version>` on the boot screen and on Settings > Device Info > Versions, under Baofeng's `DM32.01.L01.048` | Checked on the owner's radio for the 1.1.0 release; the full on-air checks are still open |
 
 The known limits of the 1.1.0 features are collected in [section 11](#11-known-limits-in-110).
@@ -40,8 +43,8 @@ A channel that **has** a scan list scans that list exactly as stock does. Nothin
 (normally the channel name) shows **the zone name**, and the line under it (normally the zone name) reads
 **`Scanning...`**. When the scan stops on a busy channel the screen goes back to the stock hold screen: the busy
 channel's name on the big line, the zone name under it, and its `CH n`. When the scan resumes, the zone name and
-`Scanning...` come back. List scans keep the stock screen. The channel being visited during the walk is still not shown
-by name (planned for a later release).
+`Scanning...` come back. List scans keep the stock screen. The channel being visited during the walk is not shown by
+name.
 
 **How it stops and resumes.** It uses the stock scan engine: it stops on activity and holds the channel like a list scan.
 The radio's receive filters still apply to digital channels (timeslot, colour code, group and private call matching), as
@@ -92,7 +95,7 @@ Reading and writing the codeplug with the official CPS keeps it.
 
 **Known limits.**
 
-- One row only. More rows (talk-group and scan options, a version row) are planned for later releases.
+- One row in 1.1.0. Release candidate 1.2.0-rc.1 adds RX match and TS filter (below).
 - The box text is English only.
 - PTT with the box open was checked in the emulator (the transmitter settings are identical to stock); it has not been
   specifically tested on the radio.
@@ -102,9 +105,9 @@ Reading and writing the codeplug with the official CPS keeps it.
 **Different from stock:** the Flashlight key function opens the box instead of giving an error tone; the screen can be
 inverted.
 
-### RX match and TS filter rows (not yet in a release)
+### RX match and TS filter rows (1.2.0-rc.1, a release candidate)
 
-Builds after 1.1.0 add two rows under Light mode. **Down** and **Up** move between rows; **OK** changes the selected one.
+Release candidate 1.2.0-rc.1 adds two rows under Light mode. **Down** and **Up** move between rows; **OK** changes the selected one.
 
 | Row | Values | What it does |
 |---|---|---|
@@ -190,7 +193,7 @@ Nothing is saved. Power off clears every selection. The codeplug is not modified
 - While you are on a member, the line that usually shows the frequency shows that member's name. If the id has no contact, the line shows the number. The channel name and the zone name stay as they are.
 - At the start, before any step, the line shows the channel's stored contact, the one PTT calls. Step back to the start and that name returns. PTT then uses the stored contact, as stock. A selected member and the stored contact look the same on the line.
 - If the stored contact's name ends in TS1 or TS2, the line shows it whole. That ending does not change the slot for the stored contact; it only does for a member you step to ([section 9](#9-timeslot-from-the-talk-group-name)).
-- A digital channel with no stored contact, an analogue channel and VFO show the frequency, as before. So does a scan, while it runs, even if you had a member selected; the name comes back when the scan stops. (Showing the scanned channel's own talk group is planned for 1.2.0.)
+- A digital channel with no stored contact, an analogue channel and VFO show the frequency, as before. So does a scan, while it runs, even if you had a member selected; the name comes back when the scan stops.
 - Right after you change channel the line can show the frequency for a moment before the name appears.
 - A channel that was saved with an RX list and no transmit contact can still transmit once you have stepped onto a member. At the start, with nothing selected, it still says no contact.
 - The keys do nothing on an analogue channel, on a digital channel with no RX list, in a menu, in VFO, or while scanning.
@@ -240,7 +243,7 @@ Talk-group stepping, the star key and the badge all work on every channel number
 - The [star key](#7-star-key-timeslot) still swaps the slot while a suffixed talk group is selected: short `*` puts the channel on the other slot, and a second press goes back to the suffix's slot. Stepping to another talk group, or back to the channel's own contact, drops the swap, and that talk group's suffix, or the channel's own slot, applies.
 - On a digital simplex (direct) channel the radio always uses slot 1, suffix or not.
 
-**A slot stored in the RX group list wins.** If Codeplug Studio stored a slot for that member of the channel's RX group list, that slot applies and the suffix is ignored (the name line still hides it). The star key still overrides both. A member with no stored slot uses its suffix as above. The store needs a Codeplug Studio version that writes it. If you change a list's members in another tool afterwards (the official CPS, for example), the radio ignores that list's stored slots until Studio writes them again, so you never get a slot meant for a different talk group.
+**A slot stored in the RX group list wins** (from 1.2.0-rc.1, a release candidate; emulator only). If Codeplug Studio stored a slot for that member of the channel's RX group list, that slot applies and the suffix is ignored (the name line still hides it). The star key still overrides both. A member with no stored slot uses its suffix as above. The store needs a Codeplug Studio version that writes it. If you change a list's members in another tool afterwards (the official CPS, for example), the radio ignores that list's stored slots until Studio writes them again, so you never get a slot meant for a different talk group.
 
 **Known limits.** The suffix uses three or four of the name's 16 characters. A name that happens to end in `ts1` or `ts2` sets the slot too. There is no switch to turn suffixes off. The radio's own channel menu still shows the programmed slot.
 
@@ -290,7 +293,7 @@ The ones that matter in use, collected from the sections above. The 1.1.0 featur
 - **A stale name after an edit.** If you change a channel's transmit contact in the radio's own channel menu, the old name
   stays on the line until you change channel or power off (names are kept per channel).
 - **Scanning shows the frequency.** While a scan walks or holds, the line under the channel name shows the scanned
-  channel's frequency, never a talk-group name. Showing the scanned channel's own talk group is planned for 1.2.0.
+  channel's frequency, never a talk-group name.
 - **No badge on every kind of channel.** No `TS1`/`TS2` badge on analogue channels, mixed-mode (`D+A`/`A+D`) channels,
   VFO or weather mode.
 - **Talk-group names with a slot.** A name ending in `ts1` or `ts2` sets the slot even if you did not mean it, and there
@@ -298,3 +301,26 @@ The ones that matter in use, collected from the sections above. The 1.1.0 featur
   over a suffix, and a talk-group step drops the swap.
 - **Frequency display mode.** If the radio is set to show the frequency as the big line, there is no talk-group name.
 - **Version line.** On a boot picture, the version line covers a strip at the bottom of it.
+
+## 12. Channel distance
+
+**1.2.0-rc.1, a release candidate. Not yet checked on a radio:** emulator only.
+
+On the channel screen, the zone-name row shows how far away the current memory channel's site is, and in which
+direction from the radio, for example `4.3km NE`, `850m N` or `17mi SW`. The radio's own GPS gives its position; the
+site's position comes from Codeplug Studio.
+
+**Turning it on.**
+
+1. In Codeplug Studio, give the channels a position and write the codeplug with the **MM9PDY** target. Studio also
+   chooses kilometres or miles.
+2. Power-cycle the radio after the write: it reads the positions at power-on.
+3. Turn GNSS on and wait for a fix.
+
+**What it shows.** Under 1 km: metres, to the nearest 10 m (`850m`). Under 10: one decimal (`4.3km`, `0.6mi`). From 10
+to 999: whole numbers (`27km`). The direction is one of eight compass points, against true north.
+
+**When it shows nothing.** The row is exactly stock when: the radio has no GPS, GNSS is off or there is no recent fix;
+the channel has no position, or it was renamed, retuned or moved since Studio wrote it; the side is in VFO or a scan
+is running; the row shows something other than the zone name; a menu or popup is up; the distance is 1000 or more; or
+the text doesn't fit beside the zone name (a 16-character zone name leaves no room).
