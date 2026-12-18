@@ -35,6 +35,13 @@ def mini_patch(version='1.0.0', base='nrf-v0.27', **extra):
 NOTES = '---\nsummary: First release.\nverify: The boot screen shows the version.\n---\n\nThe first release.\n'
 
 
+def mini_docs(inputs):
+    """A docs folder to publish: the Mini's published pages, so the front page's links into them still resolve."""
+    docs = inputs / 'docs'
+    shutil.copytree(REPO / 'docs' / MINI, docs)
+    return docs
+
+
 class Tree:
     """A temporary copy of the repository and a way to run the tool in it."""
 
@@ -148,10 +155,8 @@ class ReleaseIndexTest(unittest.TestCase):
                          [('1.0.0', 'nrf-v0.27', 'L2'), ('1.0.0', 'nrfb-v0.04', 'L1')])
 
     def test_shared_docs_follow_versions_and_keep_other_base_candidate(self):
-        docs = self.tree.inputs / 'docs'
-        docs.mkdir()
+        docs = mini_docs(self.tree.inputs)
         page = docs / 'README.md'
-        (docs / 'install.md').write_text('# Install\n')
         page.write_text('# Mini\n\nNew features.\n')
         self.ok(self.tree.publish('--base', 'nrf-v0.27', '--docs', str(docs),
                                   patch=mini_patch('1.0.1-rc.2')))
@@ -186,10 +191,8 @@ class ReleaseIndexTest(unittest.TestCase):
         self.assertFalse(self.folder.exists())
 
     def test_final_does_not_remove_another_bases_candidate(self):
-        docs = self.tree.inputs / 'docs'
-        docs.mkdir()
+        docs = mini_docs(self.tree.inputs)
         (docs / 'README.md').write_text('# Mini\n')
-        (docs / 'install.md').write_text('# Install\n')
         self.ok(self.tree.publish('--base', 'nrfb-v0.04', '--docs', str(docs),
                                   patch=mini_patch('1.0.0-rc.1', 'nrfb-v0.04')))
         self.ok(self.tree.publish('--base', 'nrf-v0.27', '--docs', str(docs), patch=mini_patch('1.0.1')))
